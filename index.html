@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Cumpleaños</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: url("foto.jpg.jpeg") no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Arial', sans-serif;
+    color: white;
+    text-align: center;
+  }
+
+  /* Copos de nieve */
+  .snow {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .snow span {
+    position: absolute;
+    display: block;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(100vh); }
+  }
+
+  /* Textos animados */
+  .texto {
+    font-size: 2em;
+    opacity: 0;
+    animation: aparecer 1s forwards;
+  }
+  .t1 { animation-delay: 1s; }
+  .t2 { animation-delay: 3s; }
+  .t3 { animation-delay: 5s; }
+  .t4 { animation-delay: 7s; }
+  .t5 { animation-delay: 9s; }
+  .t6 { animation-delay: 11s; }
+
+  @keyframes aparecer {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Confeti */
+  .confeti {
+    position: absolute;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+    animation: caer 3s linear infinite;
+  }
+  @keyframes caer {
+    to { transform: translateY(100vh) rotate(360deg); }
+  }
+
+  /* Botón para iniciar audio */
+  .boton {
+    position: absolute;
+    bottom: 20px;
+    background: gold;
+    color: black;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+    font-size: 1em;
+  }
+</style>
+</head>
+<body>
+
+<div class="snow"></div>
+
+<div class="texto t1">✨ ¡Desde ya se siente la magia de la Navidad! ✨</div>
+<div class="texto t2">🎄 Te invitamos a celebrar un cumpleaños muy especial 🎄</div>
+<div class="texto t3">🎉 Liliam Patiño 🎉 <br> 🎉 Marta Cecilia Patiño 🎉 <br> 🎉 Mario Patiño 🎉</div>
+<div class="texto t4">📅 Fecha: Sábado, 6 de septiembre</div>
+<div class="texto t5">⏰ Hora: 7:00 p.m.</div>
+<div class="texto t6">📍 Lugar: Gómez Plata <br><br> 🎊 ¡Ven a celebrar con nosotros! 🎊</div>
+
+<!-- Audio oculto -->
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+<!-- Botón para reproducir música -->
+<button class="boton" onclick="iniciarMusica()">▶ Reproducir música</button>
+
+<script>
+  // Copos de nieve
+  const snowContainer = document.querySelector('.snow');
+  for (let i = 0; i < 40; i++) {
+    const span = document.createElement('span');
+    span.style.left = Math.random() * window.innerWidth + 'px';
+    span.style.animationDuration = (2 + Math.random() * 3) + 's';
+    span.style.opacity = Math.random();
+    span.style.transform = `scale(${Math.random()})`;
+    snowContainer.appendChild(span);
+  }
+
+  // Confeti al final
+  setTimeout(() => {
+    const colores = ["red","green","gold","blue","white"];
+    for (let i = 0; i < 50; i++) {
+      const confeti = document.createElement('div');
+      confeti.classList.add('confeti');
+      confeti.style.left = Math.random() * window.innerWidth + 'px';
+      confeti.style.backgroundColor = colores[Math.floor(Math.random()*colores.length)];
+      confeti.style.animationDuration = (2 + Math.random() * 3) + 's';
+      document.body.appendChild(confeti);
+    }
+  }, 11500);
+
+  // Música
+  function iniciarMusica() {
+    const musica = document.getElementById('musica');
+    musica.play().then(() => {
+      document.querySelector('.boton').style.display = "none"; // Ocultar botón
+    }).catch(err => {
+      console.log("Error al reproducir música:", err);
+    });
+  }
+</script>
+
+</body>
+</html>
